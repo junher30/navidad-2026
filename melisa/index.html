@@ -57,6 +57,10 @@ body[data-pant=intro] #fondo .inicio .luna{opacity:0}
 .fugaz{position:absolute;width:140px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);
   transform:rotate(-24deg);opacity:0;animation:fugaz 7s ease-out infinite;filter:drop-shadow(0 0 6px #fff)}
 @keyframes fugaz{0%{opacity:0;transform:translate(0,0) rotate(-24deg)}3%{opacity:1}12%{opacity:0;transform:translate(-320px,150px) rotate(-24deg)}100%{opacity:0}}
+#bokeh{position:absolute;inset:-40px;pointer-events:none}
+#bokeh i{position:absolute;border-radius:50%;filter:blur(10px);opacity:.28;animation:bk 9s ease-in-out infinite alternate}
+@keyframes bk{to{translate:0 -24px;opacity:.12}}
+body[data-tema=cumple] #bokeh i{opacity:.18}
 #nieve,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #nieve{z-index:1;opacity:0;transition:opacity .9s}
 body[data-tema=navidad] #nieve{opacity:1}
@@ -87,7 +91,7 @@ body[data-tema=cumple] .redondo{background:#fff;color:var(--tinta);border:2.5px 
 .pant.on [data-in]{animation:entra .8s var(--eo) both;animation-delay:calc(var(--i,0) * 90ms + 120ms)}
 @keyframes entra{from{opacity:0;translate:0 28px;scale:.92;rotate:x 22deg}}
 .contenido{perspective:1100px;width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;gap:16px;margin:auto 0}
-.pie{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:18px}
+.pie{position:relative;z-index:6;width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:18px}
 
 .boton{min-height:52px;padding:12px 26px;border-radius:16px;font-size:20px;letter-spacing:.3px;
   transition:transform .16s var(--eo),opacity .3s,background .3s;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none}
@@ -108,7 +112,7 @@ body[data-tema=cumple] .redondo{background:#fff;color:var(--tinta);border:2.5px 
 .sticker.gira{animation:balanceo 3.2s ease-in-out infinite alternate}
 @keyframes balanceo{from{transform:rotate(-8deg)}to{transform:rotate(8deg) translateY(-4px)}}
 
-.globo-comic{text-shadow:2px 2px 0 #ffd23f;position:relative;background:#fff;border:3px solid var(--tinta);border-radius:20px;padding:10px 18px;
+.globo-comic{text-shadow:2px 2px 0 #ffd23f;position:relative;transform:translateZ(30px);background:#fff;border:3px solid var(--tinta);border-radius:20px;padding:10px 18px;
   font-family:var(--comic);font-size:clamp(24px,7vw,32px);letter-spacing:1px;text-align:center;line-height:1.05;box-shadow:4px 4px 0 var(--tinta)}
 .globo-comic::after{content:"";position:absolute;left:30px;bottom:-16px;width:22px;height:18px;background:#fff;
   border-right:3px solid var(--tinta);border-bottom:3px solid var(--tinta);transform:skewX(-35deg) rotate(8deg);border-radius:0 0 6px 0}
@@ -119,7 +123,7 @@ body[data-tema=cumple] .redondo{background:#fff;color:var(--tinta);border:2.5px 
   linear-gradient(225deg,var(--tinta) 25%,transparent 25%) -8px 0/16px 16px,
   linear-gradient(315deg,var(--tinta) 25%,transparent 25%) 0 0/16px 16px,
   linear-gradient(45deg,var(--tinta) 25%,transparent 25%) 0 0/16px 16px;opacity:.9}
-.onoma{position:absolute;font-family:var(--comic);color:var(--amarillo);-webkit-text-stroke:2px var(--tinta);paint-order:stroke;
+.onoma{white-space:nowrap;position:absolute;font-family:var(--comic);color:var(--amarillo);-webkit-text-stroke:2px var(--tinta);paint-order:stroke;
   font-size:34px;pointer-events:none;animation:onoma .9s var(--eo) forwards;z-index:70;text-shadow:3px 3px 0 var(--tinta)}
 @keyframes onoma{from{transform:translate(-50%,-50%) scale(.4) rotate(-12deg);opacity:0}25%{opacity:1;transform:translate(-50%,-50%) scale(1.1) rotate(-6deg)}to{transform:translate(-50%,-90%) scale(1) rotate(-6deg);opacity:0}}
 
@@ -176,13 +180,13 @@ body[data-tema=cumple] .redondo{background:#fff;color:var(--tinta);border:2.5px 
 .tarjeta .eti{font-size:16px;opacity:.85}
 .tarjeta .hecho{position:absolute;right:14px;top:14px;font-size:14px;padding:3px 10px;border-radius:99px;opacity:0;transition:opacity .3s;z-index:2}
 .tarjeta.ok .hecho{opacity:1}
-.t-cumple{background:radial-gradient(circle at 1px 1px,rgba(230,57,70,.22) 1.6px,transparent 2px) 0 0/12px 12px,linear-gradient(160deg,#ffe066,#ffc93c);
-  border:3px solid var(--tinta);box-shadow:6px 6px 0 var(--tinta)}
+.t-cumple{transform-style:preserve-3d;background:radial-gradient(circle at 1px 1px,rgba(230,57,70,.22) 1.6px,transparent 2px) 0 0/12px 12px,linear-gradient(160deg,#ffe066,#ffc93c);
+  border:3px solid var(--tinta);box-shadow:2px 2px 0 var(--tinta),4px 4px 0 var(--tinta),7px 7px 0 var(--tinta),12px 16px 24px rgba(0,0,0,.35)}
 .t-cumple h2{font-family:var(--comic);font-size:clamp(34px,10.5vw,44px);color:#fff;-webkit-text-stroke:2px var(--tinta);paint-order:stroke;text-shadow:3px 3px 0 var(--rojo);letter-spacing:1px;line-height:1}
 .t-cumple .hecho{background:var(--tinta);color:#fff}
 .t-cumple .zigzag{position:absolute;left:0;bottom:0}
 .t-cumple .sticker{position:absolute;right:12px;bottom:28px;width:78px;height:78px}
-.t-navidad{background:linear-gradient(160deg,#173d34,#0f2540 70%);color:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+.t-navidad{background:linear-gradient(160deg,#173d34,#0f2540 70%);color:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:0 2px 0 #0a1a2a,0 4px 0 #08151f,0 6px 0 #061019,0 24px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.16)}
 .t-navidad h2{font-family:var(--serif);font-weight:600;font-size:clamp(34px,10vw,42px);line-height:1}
 .t-navidad h2 em{font-weight:400;color:var(--oro)}
 .t-navidad .hecho{background:var(--oro);color:#3b2105}
@@ -203,10 +207,10 @@ body[data-tema=cumple] .redondo{background:#fff;color:var(--tinta);border:2.5px 
 .mesa .sticker{position:absolute;right:-4px;top:-8px;width:68px;height:68px}
 .soplar{position:relative;overflow:hidden}
 .soplar .carga{position:absolute;inset:0;background:rgba(255,255,255,.35);transform-origin:0 50%;transform:scaleX(0)}
-.gran-titulo{position:relative;display:none;text-align:center;font-family:var(--comic);letter-spacing:1px;line-height:.95;
+.gran-titulo{pointer-events:none;position:relative;display:none;text-align:center;font-family:var(--comic);letter-spacing:1px;line-height:.95;
   font-size:clamp(42px,13vw,60px);color:#fff;-webkit-text-stroke:3px var(--tinta);paint-order:stroke;text-shadow:4px 4px 0 var(--rojo)}
 .gran-titulo.ver{display:block;animation:pop .7s var(--eo) both}
-.gran-titulo .rayos{position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px;z-index:-1;opacity:.45;
+.gran-titulo .rayos{pointer-events:none;position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px;z-index:-1;opacity:.45;
   background:repeating-conic-gradient(var(--amarillo) 0 9deg,transparent 9deg 18deg);border-radius:50%;
   -webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:gira 18s linear infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
@@ -269,7 +273,7 @@ body[data-tema=cumple] .redondo{background:#fff;color:var(--tinta);border:2.5px 
 .firma{font-family:var(--firma);font-size:36px;color:var(--rojo)}
 .cam{color:#f6b51e;text-shadow:0 0 8px rgba(255,210,80,.6)}
 
-.navidad .h{text-shadow:0 2px 0 rgba(0,0,0,.25),0 8px 20px rgba(0,0,0,.4);font-family:var(--serif);color:#fff;text-align:center;font-weight:600;font-size:clamp(25px,7vw,31px);line-height:1.12}
+.navidad .h{text-shadow:0 1px 0 #0b1f33,0 2px 0 #0a1b2d,0 3px 0 #081626,0 10px 22px rgba(0,0,0,.5);font-family:var(--serif);color:#fff;text-align:center;font-weight:600;font-size:clamp(25px,7vw,31px);line-height:1.12}
 .navidad .h em{font-style:italic;font-weight:400;color:var(--oro)}
 .navidad .sub{color:#d7e4f5;font-size:19px;text-align:center;line-height:1.3}
 .cristal{width:100%;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 20px 40px rgba(0,0,0,.25)}
@@ -332,6 +336,37 @@ body[data-tema=cumple] .redondo{background:#fff;color:var(--tinta);border:2.5px 
 #nR-final{font-family:var(--serif);font-style:italic;color:#fff;font-size:22px;text-align:center;opacity:0;transform:translateY(10px);transition:opacity .8s,transform .8s var(--eo)}
 #nR-final.ver{opacity:1;transform:none}
 
+
+/* ---- nH cuento anime ---- */
+.escenario{position:relative;width:100%;aspect-ratio:1;border-radius:22px;overflow:hidden;box-shadow:0 2px 0 #0a1a2a,0 5px 0 #08151f,0 26px 50px rgba(0,0,0,.5);background:#0d1a33;cursor:pointer;touch-action:manipulation}
+.escena-h{position:absolute;inset:0;opacity:0;transform:scale(1.08);transition:opacity .9s ease,transform 1.4s var(--eo);pointer-events:none}
+.escena-h.ver{opacity:1;transform:scale(1);pointer-events:auto}
+.escena-h svg{width:100%;height:100%;display:block}
+.escena-h.ver .zoom{animation:kbh 9s ease-out both}
+@keyframes kbh{from{transform:scale(1.12)}to{transform:scale(1)}}
+.zoom{transform-origin:50% 60%;transform-box:view-box}
+.camina{animation:paso .5s ease-in-out infinite alternate;transform-box:fill-box}
+@keyframes paso{to{transform:translateY(-4px) rotate(1.5deg)}}
+.respira{animation:resp 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes resp{50%{transform:scaleY(1.015) translateY(-1px)}}
+.desliza{animation:desl 14s linear infinite}.desliza.rapido{animation-duration:7s}
+@keyframes desl{to{transform:translateX(-300px)}}
+.late{animation:late2 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes late2{50%{transform:scale(1.18)}}
+.sube-c{animation:subec 3.2s ease-out infinite;transform-box:fill-box;opacity:0}
+@keyframes subec{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-120px)}}
+#caja-h{cursor:pointer}
+#caja-h .tapa-h{transition:transform .8s var(--eo);transform-box:fill-box;transform-origin:50% 100%}
+#caja-h.abierta .tapa-h{transform:translate(30px,-60px) rotate(35deg)}
+.brotan circle{opacity:0}
+.brotan.ya circle{animation:brota 2.4s ease-out forwards}
+@keyframes brota{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+.relato{min-height:6.4em;width:100%;font-family:var(--serif);color:#fff;font-size:19px;line-height:1.45;text-align:center;padding:4px 6px}
+.relato .cur{display:inline-block;width:2px;height:1em;background:var(--oro);vertical-align:-2px;margin-left:2px;animation:titila .8s steps(2) infinite}
+.puntos-h{display:flex;gap:6px;justify-content:center}.puntos-h i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);transition:background .3s,transform .3s}.puntos-h i.aqui{background:var(--oro);transform:scale(1.3)}
+.toca-h{position:absolute;right:10px;bottom:10px;font-size:14px;color:#fff;background:rgba(0,0,0,.35);padding:4px 10px;border-radius:99px;pointer-events:none}
+.salta{animation:salta .6s var(--eo)}
+@keyframes salta{40%{translate:0 -18px;rotate:-6deg}70%{translate:0 2px}}
 .zona-juego{position:relative;width:100%;height:min(56svh,450px);border-radius:22px;overflow:hidden;background:linear-gradient(180deg,rgba(10,25,45,.6),rgba(30,70,60,.5));border:1px solid rgba(255,255,255,.18);box-shadow:0 20px 40px rgba(0,0,0,.3)}
 #juego{width:100%;height:100%;display:block;touch-action:none}
 .marcador{position:absolute;left:12px;right:12px;top:12px;display:flex;align-items:center;gap:10px;color:#fff;font-size:18px;pointer-events:none}
@@ -530,6 +565,57 @@ body[data-tema=cumple] .redondo{background:#fff;color:var(--tinta);border:2.5px 
     <path d="M47 30 L51 20 L56 27 L60 16 L64 27 L69 20 L73 30Z" fill="url(#gOro)" stroke="#8a5a0a" stroke-width="1.6" stroke-linejoin="round"/>
     <circle cx="60" cy="24" r="2.4" fill="#ff5d8f"/>
   </symbol>
+
+  <linearGradient id="gPeloM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2c1c"/><stop offset="1" stop-color="#22140c"/></linearGradient>
+  <linearGradient id="gPeloG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1d16"/><stop offset="1" stop-color="#0f0a07"/></linearGradient>
+  <radialGradient id="gPielA" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#ffdcbc"/><stop offset="1" stop-color="#e8b088"/></radialGradient>
+  <linearGradient id="gSueterM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee4156"/><stop offset="1" stop-color="#a8182c"/></linearGradient>
+  <linearGradient id="gSueterG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8a66"/><stop offset="1" stop-color="#15523a"/></linearGradient>
+  <symbol id="anime-ella" viewBox="0 0 100 180">
+    <ellipse cx="50" cy="176" rx="26" ry="4" fill="#000" opacity=".2"/>
+    <path d="M16 52 C12 18 88 18 84 52 L90 122 Q50 134 10 122Z" fill="url(#gPeloM)"/>
+    <rect x="35" y="146" width="12" height="26" rx="4" fill="#2f3b52"/><rect x="53" y="146" width="12" height="26" rx="4" fill="#2f3b52"/>
+    <ellipse cx="41" cy="173" rx="8" ry="4" fill="#fff"/><ellipse cx="59" cy="173" rx="8" ry="4" fill="#fff"/>
+    <path d="M28 92 Q50 84 72 92 L78 150 Q50 156 22 150Z" fill="url(#gSueterM)" stroke="#7a1020" stroke-width="1.5"/>
+    <path d="M24 146 Q50 152 76 146" stroke="#fff" stroke-width="4" fill="none" opacity=".85"/>
+    <path d="M30 96 C20 112 20 128 26 138 M70 96 C80 112 80 128 74 138" stroke="url(#gSueterM)" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <circle cx="26" cy="140" r="5" fill="url(#gPielA)"/><circle cx="74" cy="140" r="5" fill="url(#gPielA)"/>
+    <rect x="44" y="76" width="12" height="14" rx="4" fill="#e8b088"/>
+    <path d="M30 88 Q50 98 70 88 L70 96 Q50 104 30 96Z" fill="#ffd23f" stroke="#c99a10" stroke-width="1.2"/>
+    <ellipse cx="50" cy="55" rx="26" ry="27" fill="url(#gPielA)"/>
+    <path d="M22 56 C22 26 48 22 50 34 C52 22 78 26 78 56 C72 42 60 36 50 40 C40 36 28 42 22 56Z" fill="url(#gPeloM)"/>
+    <path d="M22 50 C17 72 20 94 25 110 L33 104 C28 86 27 68 29 54Z M78 50 C83 72 80 94 75 110 L67 104 C72 86 73 68 71 54Z" fill="url(#gPeloM)"/>
+    <g><ellipse cx="40" cy="60" rx="5.6" ry="7.4" fill="#3a1d0c"/><ellipse cx="60" cy="60" rx="5.6" ry="7.4" fill="#3a1d0c"/>
+      <ellipse cx="40" cy="62" rx="3.6" ry="4.6" fill="#7a3d16"/><ellipse cx="60" cy="62" rx="3.6" ry="4.6" fill="#7a3d16"/>
+      <circle cx="42" cy="57" r="2.2" fill="#fff"/><circle cx="62" cy="57" r="2.2" fill="#fff"/><circle cx="38.5" cy="64" r="1" fill="#fff"/><circle cx="58.5" cy="64" r="1" fill="#fff"/>
+      <path d="M33 54 Q40 49 47 53 M53 53 Q60 49 67 54" stroke="#1d0f07" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <g fill="url(#gPielA)" opacity="0"><rect x="33" y="51" width="15" height="17"/><rect x="52" y="51" width="15" height="17"/>
+        <animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.93;.96;1" dur="4.2s" repeatCount="indefinite"/></g></g>
+    <ellipse cx="33" cy="69" rx="4.5" ry="2.6" fill="#ff8fa3" opacity=".55"/><ellipse cx="67" cy="69" rx="4.5" ry="2.6" fill="#ff8fa3" opacity=".55"/>
+    <path d="M45 71 Q50 75 55 71" stroke="#a8344a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="anime-el" viewBox="0 0 100 190">
+    <ellipse cx="50" cy="186" rx="28" ry="4" fill="#000" opacity=".2"/>
+    <rect x="34" y="152" width="13" height="30" rx="4" fill="#26324a"/><rect x="53" y="152" width="13" height="30" rx="4" fill="#26324a"/>
+    <ellipse cx="40" cy="183" rx="9" ry="4" fill="#1b1b1b"/><ellipse cx="60" cy="183" rx="9" ry="4" fill="#1b1b1b"/>
+    <path d="M24 96 Q50 86 76 96 L80 156 Q50 162 20 156Z" fill="url(#gSueterG)" stroke="#0e3a28" stroke-width="1.5"/>
+    <path d="M30 120 h40" stroke="#fff" stroke-width="3" stroke-dasharray="4 4" opacity=".6"/>
+    <path d="M27 100 C16 118 16 134 22 146 M73 100 C84 118 84 134 78 146" stroke="url(#gSueterG)" stroke-width="11" stroke-linecap="round" fill="none"/>
+    <circle cx="22" cy="148" r="5.5" fill="url(#gPielA)"/><circle cx="78" cy="148" r="5.5" fill="url(#gPielA)"/>
+    <rect x="43" y="80" width="14" height="14" rx="4" fill="#e3a77d"/>
+    <path d="M30 92 Q50 102 70 92 L70 100 Q50 108 30 100Z" fill="#e63946" stroke="#9b1a28" stroke-width="1.2"/>
+    <ellipse cx="50" cy="56" rx="26" ry="28" fill="url(#gPielA)"/>
+    <path d="M22 58 C16 30 30 16 50 18 C72 16 86 32 78 58 C76 48 72 42 66 40 C64 46 58 44 56 38 C52 46 44 44 42 38 C38 46 30 44 30 40 C26 44 24 50 22 58Z" fill="url(#gPeloG)"/>
+    <g fill="url(#gPeloG)"><circle cx="30" cy="28" r="9"/><circle cx="42" cy="21" r="10"/><circle cx="56" cy="20" r="10"/><circle cx="69" cy="27" r="9"/><circle cx="76" cy="40" r="7"/><circle cx="24" cy="40" r="7"/></g>
+    <g><ellipse cx="40" cy="61" rx="5" ry="6.2" fill="#24140a"/><ellipse cx="60" cy="61" rx="5" ry="6.2" fill="#24140a"/>
+      <ellipse cx="40" cy="63" rx="3" ry="3.8" fill="#5c3214"/><ellipse cx="60" cy="63" rx="3" ry="3.8" fill="#5c3214"/>
+      <circle cx="42" cy="58.5" r="1.9" fill="#fff"/><circle cx="62" cy="58.5" r="1.9" fill="#fff"/>
+      <path d="M33 52 L46 51 M54 51 L67 52" stroke="#140a05" stroke-width="3" stroke-linecap="round"/>
+      <g fill="url(#gPielA)" opacity="0"><rect x="34" y="53" width="13" height="15"/><rect x="53" y="53" width="13" height="15"/>
+        <animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.9;.94;1" dur="5s" repeatCount="indefinite"/></g></g>
+    <ellipse cx="33" cy="71" rx="4" ry="2.2" fill="#ff8fa3" opacity=".4"/><ellipse cx="67" cy="71" rx="4" ry="2.2" fill="#ff8fa3" opacity=".4"/>
+    <path d="M44 73 Q50 78 57 72" stroke="#8a3a2a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </symbol>
   <symbol id="i-corazon" viewBox="0 0 24 24"><path d="M12 21s-8-5.3-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.7-8 11-8 11z" fill="currentColor"/></symbol>
   <symbol id="i-estrella" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" fill="currentColor"/></symbol>
   <symbol id="i-pastel" viewBox="0 0 24 24"><path d="M4 12h16v8H4z" fill="#ff8fb1" stroke="#17130f" stroke-width="1.6"/><path d="M4 14q2 2 4 0t4 0 4 0 4 0" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M12 12V7" stroke="#17130f" stroke-width="1.6"/><path d="M12 3c1.5 1.5 1.5 3 0 4-1.5-1-1.5-2.5 0-4z" fill="#ff9f1c"/></symbol>
@@ -555,6 +641,7 @@ body[data-tema=cumple] .redondo{background:#fff;color:var(--tinta);border:2.5px 
     </svg>
   </div>
   <div id="estrellas"></div>
+  <div id="bokeh" aria-hidden="true"></div>
 </div>
 <canvas id="nieve"></canvas>
 <canvas id="fx"></canvas>
@@ -610,7 +697,7 @@ body[data-tema=cumple] .redondo{background:#fff;color:var(--tinta);border:2.5px 
       <span class="hecho">Abierto</span>
       <p class="eti" style="margin-top:8px">Segundo regalo</p>
       <h2>Feliz<br><em>Navidad</em></h2>
-      <p class="eti" style="margin-top:6px">Una esfera, acertijos, recuerdos, un juego, tu constelación y una carta</p>
+      <p class="eti" style="margin-top:6px">Una esfera, acertijos, recuerdos, un juego, un cuento y una carta</p>
       <svg class="pj"><use href="#sapo"/></svg>
     </button>
     <p class="de" data-in style="--i:3">De: Grego</p>
@@ -845,6 +932,72 @@ body[data-tema=cumple] .redondo{background:#fff;color:var(--tinta);border:2.5px 
   <div class="pie"><button class="boton sig" disabled>Siguiente ›</button><button class="saltar">Saltar</button></div>
 </section>
 
+<section class="pant navidad" id="nH" data-tema="navidad">
+  <div class="contenido">
+    <p class="sub" data-in style="--i:0">Un cuento de Navidad</p>
+    <h2 class="h" data-in style="--i:1">Melisa <em>y</em> Grego</h2>
+    <div class="escenario" id="escenario" data-in data-tilt style="--i:2">
+      <div class="escena-h ver"><svg viewBox="0 0 300 300"><defs><linearGradient id="gN1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2147"/><stop offset="1" stop-color="#2c4580"/></linearGradient></defs>
+        <g class="zoom"><rect width="300" height="300" fill="url(#gN1)"/><g class="cielo-h"></g>
+        <circle cx="236" cy="48" r="34" fill="#fff3c4" opacity=".18"/><circle cx="236" cy="48" r="22" fill="#fff3c4"/>
+        <rect x="0" y="118" width="300" height="182" fill="#7a3f2e"/><g stroke="#5e2f22" stroke-width="1.5" opacity=".6"><path d="M0 140h300M0 162h300M0 184h300M0 206h300M0 228h300M0 250h300M0 272h300M0 294h300"/></g>
+        <rect x="64" y="132" width="172" height="136" rx="6" fill="#ffd98a"/><rect x="64" y="132" width="172" height="136" rx="6" fill="url(#gHalo)" opacity=".6"/>
+        <clipPath id="ventana"><rect x="64" y="132" width="172" height="136" rx="6"/></clipPath>
+        <g clip-path="url(#ventana)"><g class="respira"><use href="#anime-ella" x="104" y="146" width="92" height="166"/></g></g>
+        <path d="M150 132v136M64 200h172" stroke="#4a2418" stroke-width="7"/><rect x="58" y="126" width="184" height="148" rx="8" fill="none" stroke="#4a2418" stroke-width="10"/>
+        <rect x="50" y="268" width="200" height="12" rx="4" fill="#e9f1ff"/></g><g class="nieve-h"></g></svg></div>
+      <div class="escena-h"><svg viewBox="0 0 300 300"><g class="zoom"><rect width="300" height="300" fill="#24406a"/><rect y="230" width="300" height="70" fill="#5b3a2a"/>
+        <rect x="200" y="60" width="70" height="90" rx="4" fill="#0f2147"/><g class="cielo-h" transform="translate(200 60) scale(.23 .3)"></g><path d="M235 60v90M200 105h70" stroke="#c9a46a" stroke-width="5"/><rect x="196" y="56" width="78" height="98" rx="4" fill="none" stroke="#c9a46a" stroke-width="6"/>
+        <path d="M30 230 L60 130 L90 230Z" fill="#1f6b4f"/><path d="M38 200 L60 150 L82 200Z" fill="#2f8a66"/><circle cx="60" cy="128" r="6" fill="#ffd23f"/>
+        <g fill="#ffd23f"><circle cx="50" cy="190" r="3"/><circle cx="70" cy="175" r="3"/><circle cx="58" cy="210" r="3"/></g>
+        <g class="respira"><use href="#anime-el" x="104" y="104" width="100" height="190"/></g>
+        <g transform="translate(118 222)"><rect width="34" height="26" rx="3" fill="#e63946"/><rect x="14" width="6" height="26" fill="#ffd23f"/><rect y="9" width="34" height="6" fill="#ffd23f"/></g>
+        <g class="late" transform="translate(0 0)"><ellipse cx="216" cy="196" rx="0" ry="0"/></g>
+        <ellipse cx="226" cy="80" rx="0" ry="0"/>
+        <g><circle cx="196" cy="118" r="4" fill="#fff" opacity=".9"/><circle cx="206" cy="102" r="6" fill="#fff" opacity=".9"/><ellipse cx="232" cy="76" rx="30" ry="22" fill="#fff"/><text x="232" y="86" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="28" font-weight="600" fill="#24406a">?</text></g></g></svg></div>
+      <div class="escena-h"><svg viewBox="0 0 300 300"><defs><linearGradient id="gN3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1430"/><stop offset="1" stop-color="#3a3f8a"/></linearGradient></defs>
+        <g class="zoom"><rect width="300" height="300" fill="url(#gN3)"/><g class="cielo-h"></g>
+        <g><path d="M0 0 L-90 -28" stroke="url(#gColaE)" stroke-width="4" stroke-linecap="round"/><circle r="6" fill="#fff"/><circle r="14" fill="#fff" opacity=".25"/>
+          <animateMotion path="M340 10 Q180 50 -40 150" dur="3s" repeatCount="indefinite" rotate="auto-reverse"/></g>
+        <linearGradient id="gColaE" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <path d="M0 240 Q150 200 300 236 V300 H0Z" fill="#e8f1ff"/><path d="M0 262 Q160 236 300 258 V300 H0Z" fill="#c7d8ee"/>
+        <g class="respira"><use href="#anime-el" x="110" y="150" width="70" height="133"/></g></g><g class="nieve-h"></g></svg></div>
+      <div class="escena-h"><svg viewBox="0 0 300 300"><defs><linearGradient id="gN4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132652"/><stop offset="1" stop-color="#3b5592"/></linearGradient>
+          <g id="casas"><path d="M0 200 h40 v-40 l20 -20 20 20 v40 h20 v-60 l25 -22 25 22 v60 h30 v-34 l18 -16 18 16 v34 h30 v-50 l22 -20 22 20 v50 h10 v100 H0Z" fill="#1c2f5c"/>
+            <g fill="#ffd98a"><rect x="52" y="168" width="10" height="12"/><rect x="112" y="160" width="10" height="12"/><rect x="132" y="160" width="10" height="12"/><rect x="200" y="178" width="10" height="10"/><rect x="258" y="166" width="10" height="12"/></g></g></defs>
+        <rect width="300" height="300" fill="url(#gN4)"/><g class="cielo-h"></g>
+        <g class="desliza"><use href="#casas"/><use href="#casas" x="300"/></g>
+        <g class="desliza rapido"><path d="M0 250 Q75 236 150 250 T300 250 Q375 236 450 250 T600 250 V300 H0Z" fill="#e8f1ff"/>
+          <g fill="#0f2b24"><path d="M30 252 l12 -36 12 36z"/><path d="M190 250 l10 -30 10 30z"/><path d="M330 252 l12 -36 12 36z"/><path d="M490 250 l10 -30 10 30z"/></g></g>
+        <g class="camina"><use href="#anime-el" x="100" y="108" width="96" height="182"/></g>
+        <g transform="translate(196 196)"><circle r="20" fill="#ffd23f" opacity=".25" class="late"/><use href="#i-corazon" x="-11" y="-11" width="22" height="22" style="color:#ffd23f" class="late"/></g>
+        <g class="nieve-h"></g></svg></div>
+      <div class="escena-h"><svg viewBox="0 0 300 300"><defs><radialGradient id="gFarol" cx=".5" cy=".2" r=".8"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient></defs>
+        <g class="zoom"><rect width="300" height="300" fill="#15284f"/><g class="cielo-h"></g>
+        <path d="M150 40 L60 280 H240Z" fill="url(#gFarol)"/><rect x="146" y="30" width="8" height="10" fill="#333"/><circle cx="150" cy="44" r="8" fill="#ffe9a0"/>
+        <path d="M0 262 Q150 244 300 262 V300 H0Z" fill="#e8f1ff"/>
+        <g class="respira"><use href="#anime-ella" x="8" y="118" width="94" height="170"/></g>
+        <g class="respira"><use href="#anime-el" x="196" y="106" width="96" height="182"/></g>
+        <g class="brotan" id="brotan" transform="translate(150 236)"></g>
+        <g id="caja-h" transform="translate(126 222)"><rect y="10" width="48" height="36" rx="4" fill="#e63946" stroke="#8a1020" stroke-width="2"/><rect x="20" y="10" width="8" height="36" fill="#ffd23f"/>
+          <g class="tapa-h"><rect x="-4" width="56" height="12" rx="3" fill="#ff5d6c" stroke="#8a1020" stroke-width="2"/><rect x="20" width="8" height="12" fill="#ffd23f"/><path d="M24 0 C14 -14 4 -4 24 0 C44 -4 34 -14 24 0Z" fill="#ffd23f"/></g></g></g>
+        <g class="nieve-h"></g></svg></div>
+      <div class="escena-h"><svg viewBox="0 0 300 300"><g class="zoom"><rect width="300" height="300" fill="#0f2147"/><g class="cielo-h"></g>
+        <path d="M150 34 L80 250 H220Z" fill="#1f6b4f"/><path d="M150 64 L96 200 H204Z" fill="#2f8a66"/><path d="M150 34 l5 10 11 1.5 -8 7.5 2 11 -10 -5.4 -10 5.4 2 -11 -8 -7.5 11 -1.5z" fill="#ffd23f"/>
+        <g class="luces-h"></g>
+        <path d="M0 256 Q150 238 300 256 V300 H0Z" fill="#e8f1ff"/>
+        <g class="respira"><use href="#anime-ella" x="52" y="124" width="88" height="158"/></g>
+        <g class="respira"><use href="#anime-el" x="150" y="112" width="92" height="175"/></g>
+        <g style="color:#ffd23f"><use href="#i-corazon" class="sube-c" x="138" y="120" width="22" height="22"/><use href="#i-corazon" class="sube-c" style="animation-delay:1s" x="120" y="140" width="16" height="16"/><use href="#i-corazon" class="sube-c" style="animation-delay:2s" x="160" y="134" width="18" height="18"/></g>
+        <text x="150" y="292" text-anchor="middle" font-family="Caveat,cursive" font-size="22" fill="#24406a">Fin</text></g><g class="nieve-h"></g></svg></div>
+      <span class="toca-h" id="toca-h">Toca el regalo</span>
+    </div>
+    <div class="puntos-h" id="puntos-h"></div>
+    <p class="relato" id="relato"></p>
+  </div>
+  <div class="pie"><button class="boton" id="hist-sig">Seguir el cuento ›</button><button class="boton sig" id="nH-sig" disabled style="display:none">Siguiente ›</button><button class="saltar">Saltar</button></div>
+</section>
+
 <section class="pant navidad" id="n5" data-tema="navidad">
   <div class="contenido">
     <h2 class="h" data-in style="--i:0" id="n5-h">Una carta <em>para ti</em></h2>
@@ -904,7 +1057,7 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 /* Enlace de la canción en Spotify (open.spotify.com/track/…): con él, la canción suena dentro de la carta */
 const CANCION="https://open.spotify.com/track/0pjDbNEJwGmYAauXHM9kgj";
-const ORDEN={cumple:["b1","b2","b3","b4"],navidad:["n1","n2","n3","nR","n4","nC","n5","n6"]};
+const ORDEN={cumple:["b1","b2","b3","b4"],navidad:["n1","n2","n3","nR","n4","nC","nH","n5","n6"]};
 
 let AC=null,master,musG,sfxG,mudo=false,pista=null,timer=null;
 function audio(){
@@ -1041,7 +1194,7 @@ $("#ir-cumple").addEventListener("click",()=>{audio(); ir("b1");});
 $("#ir-navidad").addEventListener("click",()=>{audio(); ir("n1");});
 
 $("#comenzar").addEventListener("click",()=>{
-  audio(); pedirMovimiento(); sfx.chin(); const s=$("#intro"); s.classList.add("despega");
+  audio(); sfx.chin(); const s=$("#intro"); s.classList.add("despega");
   const [x,y]=centro($(".luna-grande")); chispas(x,y,40);
   setTimeout(()=>{ ir("inicio"); setTimeout(()=>s.classList.remove("despega"),400); },650);
 });
@@ -1221,17 +1374,77 @@ alEntrar.n1=()=>setTimeout(medirGlobo,50);
   ordenar();
 })();
 
+
+/* ---------- nH cuento animado ---------- */
+(function(){
+  const TXT=["Había una vez, en una noche fría de diciembre, una chica de cabello largo llamada Melisa que miraba las estrellas desde su ventana.",
+    "Al otro lado de la ciudad, un chico llamado Grego quería darle el regalo de Navidad más bonito del mundo… pero no sabía cuál.",
+    "Entonces una estrella fugaz cruzó el cielo y le susurró: «El mejor regalo no se compra. Se da con el corazón».",
+    "Grego caminó entre la nieve, con una cajita y un corazón amarillo que brillaba más que todas las luces del camino.",
+    "Bajo un farol encontró a Melisa. Toca el regalo para que ella lo abra.",
+    "Y bajo el árbol, entre luces y nieve, los dos entendieron que la verdadera magia de la Navidad… era estar juntos. Fin."];
+  const esc=$$("#escenario .escena-h"), rel=$("#relato"), btn=$("#hist-sig"), pts=$("#puntos-h");
+  // cielo, nieve y luces
+  esc.forEach(s=>{ const c=s.querySelector(".cielo-h"); if(c){ let h=""; for(let i=0;i<40;i++) h+=`<circle cx="${rnd(0,300).toFixed(0)}" cy="${rnd(0,150).toFixed(0)}" r="${rnd(.5,1.4).toFixed(1)}" fill="#fff" opacity="${rnd(.3,.9).toFixed(2)}"><animate attributeName="opacity" values="1;.2;1" dur="${rnd(2,4).toFixed(1)}s" begin="-${rnd(0,3).toFixed(1)}s" repeatCount="indefinite"/></circle>`; c.innerHTML=h; }
+    const n=s.querySelector(".nieve-h"); if(n&&!reduce){ let h=""; for(let i=0;i<26;i++){ const d=rnd(5,10).toFixed(1); h+=`<circle cx="${rnd(0,300).toFixed(0)}" r="${rnd(1,2.6).toFixed(1)}" fill="#fff" opacity=".85"><animate attributeName="cy" from="-10" to="310" dur="${d}s" begin="-${rnd(0,10).toFixed(1)}s" repeatCount="indefinite"/></circle>`; } n.innerHTML=h; } });
+  let lz=""; [[118,200,"#ff5d6c"],[182,196,"#3ec1d3"],[134,150,"#ffd23f"],[166,132,"#b388ff"],[150,100,"#ff9f1c"],[124,226,"#7bd389"],[180,228,"#ffd23f"]].forEach(([x,y,c],i)=>lz+=`<circle cx="${x}" cy="${y}" r="4" fill="${c}"><animate attributeName="opacity" values="1;.3;1" dur="${1+i%3*.4}s" repeatCount="indefinite"/></circle>`);
+  $("#nH .luces-h").innerHTML=lz;
+  let b=""; for(let i=0;i<22;i++){ const a=rnd(-Math.PI*.95,-Math.PI*.05), r=rnd(60,150); b+=`<circle r="${rnd(2,4).toFixed(1)}" fill="${["#ffd23f","#fff6c2","#fff"][i%3]}" style="--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r).toFixed(0)}px;animation-delay:${(i*.04).toFixed(2)}s"/>`; }
+  $("#brotan").innerHTML=b;
+  let k=0, tip=null, abierta=false;
+  pts.innerHTML=TXT.map(()=>"<i></i>").join("");
+  function escribir(s){ clearInterval(tip); let i=0; rel.innerHTML='<span class="cur"></span>'; const cur=rel.firstChild; const nodo=document.createTextNode(""); rel.insertBefore(nodo,cur);
+    if(reduce){ nodo.textContent=s; return; }
+    tip=setInterval(()=>{ nodo.textContent=s.slice(0,++i); if(i%3===0&&AC) nota(86+Math.floor(rnd(0,5)),AC.currentTime,.03,.025,sfxG); if(i>=s.length) clearInterval(tip); },32); }
+  function completar(){ if(tip){ clearInterval(tip); tip=null; rel.innerHTML=TXT[k]+'<span class="cur"></span>'; return true; } return false; }
+  function mostrar(i){ k=i; esc.forEach((s,j)=>s.classList.toggle("ver",j===i)); [...pts.children].forEach((p,j)=>p.classList.toggle("aqui",j===i));
+    escribir(TXT[i]); $("#toca-h").style.display=i===4&&!abierta?"":"none";
+    btn.style.display=i===TXT.length-1?"none":""; $("#nH-sig").style.display=i===TXT.length-1?"":"none"; btn.disabled=i===4&&!abierta;
+    if(i===TXT.length-1){ setTimeout(()=>{ const [x,y]=centro($("#escenario")); corazones(x,y,20); sfx.ok(); listo("nH"); },900); } }
+  function avanzar(){ audio(); if(completar()) return; if(k<TXT.length-1&&!(k===4&&!abierta)){ sfx.papel(); mostrar(k+1); } }
+  btn.addEventListener("click",avanzar);
+  $("#escenario").addEventListener("click",e=>{ if(e.target.closest("#caja-h")) return; avanzar(); });
+  $("#caja-h").addEventListener("click",()=>{ audio(); if(abierta) return; abierta=true; $("#caja-h").classList.add("abierta"); $("#brotan").classList.add("ya"); sfx.ok();
+    const [x,y]=centro($("#caja-h")); chispas(x,y,40); corazones(x,y,14); $("#toca-h").style.display="none"; btn.disabled=false;
+    rel.textContent="De la cajita salieron cientos de estrellas que llenaron el cielo… y Melisa sonrió como solo ella sabe."; tip=null; });
+  alEntrar.nH=()=>mostrar(k);
+  mostrar(0);
+})();
+
+/* ---------- más interacción: personajes, globos, luna ---------- */
+const DICHOS={perrito:["¡Guau!","¡Feliz cumple!","♥"],sapo:["¡Croac!","¡Un beso!","♥"],princesa:["¡Hola, Melisa!","♥"],"perrito-duerme":["Zzz…"]};
+document.addEventListener("click",e=>{
+  const el=e.target.closest(".pj,.sticker"); if(!el||el.closest("button,#escenario")) return;
+  audio(); el.classList.remove("salta"); void el.getBoundingClientRect(); el.classList.add("salta");
+  const id=(el.querySelector("use")?.getAttribute("href")||"#perrito").slice(1), d=DICHOS[id]||["¡Snoopy te quiere!","♥"];
+  const [x,y]=centro(el); onoma(d[Math.floor(rnd(0,d.length))],x,y-40); corazones(x,y-10,6); if(AC) nota(id==="sapo"?55:79,AC.currentTime,.12,.15,sfxG,id==="sapo"?"triangle":"sine");
+});
+document.addEventListener("pointerdown",e=>{
+  if(!actual||e.target.closest("button,a,canvas,.pj,.sticker,.sobre,#escenario,.consultorio,.esfera,.cielo,.mazo,.tira,.regalos,.calendario,#pastel,#tocadiscos,.vineta,.cuento")) return;
+  const tema=document.body.dataset.tema;
+  if(tema==="cumple"){ for(const g of $$("#globos svg")){ const r=g.getBoundingClientRect(); if(e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.top+r.height*.55){
+        audio(); g.style.visibility="hidden"; onoma("¡POP!",e.clientX,e.clientY); confeti(e.clientX,e.clientY,30); sfx.pop(); setTimeout(()=>g.style.visibility="",2500); return; } }
+    confeti(e.clientX,e.clientY,8); }
+  else { const l=document.querySelector(`.capa.${tema==="navidad"?"navidad":"inicio"} .luna`); const r=l&&l.getBoundingClientRect();
+    if(r&&Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2))<r.width){ audio(); l.animate([{scale:1},{scale:1.25},{scale:1}],{duration:600,easing:"cubic-bezier(.23,1,.32,1)"}); onoma("Te quiero hasta la Luna",e.clientX-60,e.clientY+50); sfx.chin(); return; }
+    chispas(e.clientX,e.clientY,10); if(AC) nota(88+Math.floor(rnd(0,6)),AC.currentTime,.1,.05,sfxG); }
+});
+(function(){ const b=$("#bokeh"), c=["#ffd23f","#ff8fb1","#9fd8ff","#fff6c2","#b388ff"]; for(let i=0;i<10;i++){ const s=rnd(30,90); b.insertAdjacentHTML("beforeend",`<i style="left:${rnd(0,95)}%;top:${rnd(0,95)}%;width:${s}px;height:${s}px;background:${c[i%5]};animation-delay:-${rnd(0,9).toFixed(1)}s"></i>`); } })();
+
 /* ---------- profundidad 3D: inclinación con el dedo, el mouse o el movimiento del celular ---------- */
-let GX=0,GY=0,TX=0,TY=0,conGiro=false,tiltCache=null,tiltDe=null;
-addEventListener("pointermove",e=>{ if(conGiro) return; TX=(e.clientX/W-.5)*2; TY=(e.clientY/H-.5)*2; },{passive:true});
-addEventListener("deviceorientation",e=>{ if(e.gamma==null) return; conGiro=true; TX=Math.max(-1,Math.min(1,e.gamma/25)); TY=Math.max(-1,Math.min(1,((e.beta||45)-45)/25)); });
-function pedirMovimiento(){ const D=window.DeviceOrientationEvent; if(D&&typeof D.requestPermission==="function") D.requestPermission().catch(()=>{}); }
-const capasFondo=[[".capa.inicio .luna",22],[".capa.navidad .luna",22],["#estrellas",9],[".paisaje",6],["#globos",12]].map(([s,k])=>[$(s),k]);
+let GX=0,GY=0,TX=0,TY=0,dedo=false,tiltCache=null,tiltDe=null;
+const fino=matchMedia("(hover:hover) and (pointer:fine)").matches;
+function apuntar(e){ TX=Math.max(-1,Math.min(1,(e.clientX/W-.5)*2.2)); TY=Math.max(-1,Math.min(1,(e.clientY/H-.5)*2.2)); }
+addEventListener("pointerdown",e=>{ dedo=true; apuntar(e); },{passive:true});
+addEventListener("pointermove",e=>{ if(dedo||fino) apuntar(e); },{passive:true});
+const suelta=()=>{ dedo=false; if(!fino){ TX=0; TY=0; } };
+addEventListener("pointerup",suelta,{passive:true}); addEventListener("pointercancel",suelta,{passive:true});
+const capasFondo=[[".capa.inicio .luna",22],[".capa.navidad .luna",22],["#estrellas",9],[".paisaje",6],["#globos",12],["#bokeh",34]].map(([s,k])=>[$(s),k]);
 function animarTilt(dt,t){
   if(reduce||!actual) return;
   const k=Math.min(1,dt*4); GX+=(TX-GX)*k; GY+=(TY-GY)*k;
   if(tiltDe!==actual){ tiltDe=actual; tiltCache=[...actual.querySelectorAll("[data-tilt]")]; }
-  tiltCache.forEach((el,i)=>{ const ry=GX*9+Math.sin(t*.7+i*1.3)*3.5, rx=-GY*7+Math.cos(t*.55+i)*2.5;
+  tiltCache.forEach((el,i)=>{ const ry=GX*12+Math.sin(t*.7+i*1.3)*1.6, rx=-GY*9+Math.cos(t*.55+i)*1.2;
     const z=el.dataset.tilt==="balanceo"?` rotateZ(${Math.sin(t*1.1)*3}deg)`:"";
     el.style.transform=`perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)${z}`;
     const b=el.querySelector(":scope>.brillo3d"); if(b) b.style.backgroundPosition=`${50+ry*5}% 0`; });
